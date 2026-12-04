@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: 
+Allow: /
+
 Sitemap: https://jenisid.github.io/sitemap.xml
