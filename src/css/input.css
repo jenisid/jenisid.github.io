@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: oklch(71.5% 0.143 215.221);
-  --color-secondary: oklch(55.4% 0.046 257.417);
+  --color-primary: #0077b6;
+  --color-primary-hover: #005f94;
+  --color-primary-active: #004e7a;
+  --color-primary-light: #38bdf8;
+  --color-secondary: #475569;
+  --color-ink: #0f172a;
+  --color-danger: #b91c1c;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+
   --breakpoint-2xl: 1320px;
 }
 
@@ -28,34 +38,114 @@
   }
 }
 
-body {
-  font-family:
-    "Inter",
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Restore pointer cursor after Tailwind preflight reset. */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-primary-light);
+  }
+
+  .on-primary :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* Keep form focus to a single crisp border layer with no double ring. */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  input[aria-invalid="true"]:focus-visible,
+  textarea[aria-invalid="true"]:focus-visible {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 1px var(--color-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
+/* Single frosted-glass surface for scrolled navigation bar. */
 .navbar-fixed {
-  @apply fixed z-999 border-b border-black/10 bg-white/70 backdrop-blur-sm;
+  @apply fixed inset-x-0 top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-sm;
 }
 
 .hamburger-line {
-  @apply my-2 block h-0.5 w-7.5 bg-black transition duration-300 ease-in-out;
+  @apply block h-0.5 w-6 bg-ink transition duration-200 ease-in-out;
 }
 
-.hamburger-active > span:nth-child(1) {
-  @apply rotate-45;
+.hamburger-active .hamburger-line:nth-child(1) {
+  @apply translate-y-1.5 rotate-45;
 }
 
-.hamburger-active > span:nth-child(2) {
-  @apply scale-0;
+.hamburger-active .hamburger-line:nth-child(2) {
+  @apply opacity-0;
 }
 
-.hamburger-active > span:nth-child(3) {
-  @apply -rotate-45;
+.hamburger-active .hamburger-line:nth-child(3) {
+  @apply -translate-y-1.5 -rotate-45;
 }
