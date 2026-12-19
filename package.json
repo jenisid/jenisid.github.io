@@ -2,7 +2,7 @@
   "name": "jenisid-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Jen App — Personal portfolio and learning platform by JENIS.",
+  "description": "Jen App: personal portfolio and study notes by JENIS.",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --watch",
     "build": "npx @tailwindcss/cli -i ./src/css/input.css -o ./src/css/output.css --minify",
@@ -11,12 +11,10 @@
   },
   "author": "JENIS",
   "license": "ISC",
-  "dependencies": {
-    "@tailwindcss/cli": "^4.2.2",
-    "tailwindcss": "^4.2.2"
-  },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
     "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2"
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "tailwindcss": "^4.2.2"
   }
 }
