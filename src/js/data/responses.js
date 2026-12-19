@@ -1,28 +1,21 @@
-/**
- * Structured conversation tree for the Floris portfolio assistant.
- * Stored as plain data objects (no raw HTML) to prevent XSS.
- */
+// Conversation data is stored as plain blocks (no raw HTML) to avoid XSS.
 export const responses = {
   start: {
     blocks: [
       {
         type: "text",
-        text: "Hi! Welcome! I'm Floris, the interactive assistant created by Mr. JENIS.",
+        text: "Hey there, I'm Floris. I keep track of everything on JENIS's site so you don't have to scroll around guessing.",
       },
       {
         type: "text",
-        text: "I can help you explore this portfolio, learn more about Mr. JENIS, and guide you to the right section.",
+        text: "Where should we start?",
         muted: true,
-      },
-      {
-        type: "heading",
-        text: "Select an option to begin:",
       },
     ],
     options: [
-      { text: "About Mr. JENIS", next: "about" },
-      { text: "Portfolio", next: "portfolio" },
-      { text: "Blog & Learning", next: "blog" },
+      { text: "About JENIS", next: "about" },
+      { text: "Projects", next: "portfolio" },
+      { text: "Study notes", next: "blog" },
       { text: "Collaboration", next: "collab" },
       { text: "Contact", next: "contact" },
     ],
@@ -30,78 +23,59 @@ export const responses = {
 
   about: {
     blocks: [
-      { type: "heading", text: "About Mr. JENIS" },
+      { type: "heading", text: "About JENIS" },
       {
         type: "text",
-        text: "Mr. JENIS is a Natural Science student with a strong interest in mathematics, analytical thinking, and structured problem solving.",
+        text: "JENIS is a Natural Science student from Indonesia. Most of his study time goes into mathematics, science coursework, and small web projects.",
         muted: true,
       },
-      {
-        type: "text",
-        text: "His focus is building solid fundamentals while continuously improving logical reasoning and technical capabilities.",
-        muted: true,
-      },
-      { type: "heading", text: "Core Interests" },
       {
         type: "list",
         items: [
-          "Mathematics",
-          "Analytical Thinking",
-          "Problem Solving",
-          "Continuous Learning",
+          "Natural science and math coursework",
+          "Analytical problem solving",
+          "Frontend HTML, CSS, and JavaScript",
         ],
       },
       {
         type: "link",
-        label: "View full About section",
+        label: "Jump to About section",
         href: "#about",
       },
     ],
     options: [
-      { text: "Mindset & Skills", next: "skills" },
-      { text: "Social Links", next: "social" },
+      { text: "Study approach", next: "skills" },
+      { text: "Social links", next: "social" },
       { text: "Back", next: "start" },
     ],
   },
 
   skills: {
     blocks: [
-      { type: "heading", text: "Mindset & Skills" },
+      { type: "heading", text: "Study approach" },
       {
         type: "text",
-        text: "Mr. JENIS is focused on developing strong analytical thinking and long-term learning foundations.",
+        text: "JENIS prefers working through concepts step by step rather than memorizing formulas, and builds small sites to practice what he reads.",
         muted: true,
       },
       {
         type: "list",
         items: [
-          "Logical reasoning",
-          "Structured problem solving",
-          "Analytical thinking",
-          "Deep understanding approach",
-          "Long-term learning mindset",
+          "Breaking problems into smaller steps",
+          "Writing notes to check understanding",
+          "Building small web apps for practice",
         ],
-      },
-      {
-        type: "text",
-        text: "Continuous growth through disciplined learning.",
-        small: true,
       },
     ],
     options: [
       { text: "Back to About", next: "about" },
-      { text: "Main Menu", next: "start" },
+      { text: "Main menu", next: "start" },
     ],
   },
 
   social: {
     blocks: [
-      { type: "heading", text: "Social Links" },
-      {
-        type: "text",
-        text: "Connect and follow Mr. JENIS through these platforms:",
-        muted: true,
-      },
+      { type: "heading", text: "Social links" },
       {
         type: "links",
         items: [
@@ -127,32 +101,26 @@ export const responses = {
           },
         ],
       },
-      {
-        type: "text",
-        text: "Open for connections and collaboration.",
-        small: true,
-      },
     ],
     options: [
       { text: "Back", next: "about" },
-      { text: "Main Menu", next: "start" },
+      { text: "Main menu", next: "start" },
     ],
   },
 
   portfolio: {
     blocks: [
-      { type: "heading", text: "Portfolio" },
+      { type: "heading", text: "Projects" },
       {
         type: "text",
-        text: "Projects are being built and refined as part of an ongoing learning journey in science, math, and technology.",
+        text: "One project is listed right now. More will be added here once they are ready to share.",
         muted: true,
       },
-      { type: "heading", text: "Featured Project" },
       {
         type: "links",
         items: [
           {
-            label: "Floneta — Interactive Storytelling Web App",
+            label: "Floneta: interactive story web app",
             href: "https://floneta.vercel.app/",
             external: true,
           },
@@ -160,100 +128,66 @@ export const responses = {
       },
       {
         type: "link",
-        label: "View Portfolio section",
+        label: "Jump to Projects section",
         href: "#portfolio",
-      },
-      {
-        type: "text",
-        text: "New projects will be added progressively.",
-        small: true,
       },
     ],
     options: [
-      { text: "Future Plans", next: "future" },
+      { text: "What is next", next: "future" },
       { text: "Back", next: "start" },
     ],
   },
 
   future: {
     blocks: [
-      { type: "heading", text: "Future Plans" },
+      { type: "heading", text: "What is next" },
       {
         type: "list",
         items: [
-          "Build real-world projects",
-          "Share learning journey",
-          "Improve analytical skills",
-          "Expand technical knowledge",
+          "Publish the first three study notes",
+          "Build and document more web projects",
+          "Keep sharpening math and science fundamentals",
         ],
-      },
-      {
-        type: "text",
-        text: "This portfolio will continue evolving over time.",
-        small: true,
       },
     ],
     options: [
-      { text: "Back to Portfolio", next: "portfolio" },
-      { text: "Main Menu", next: "start" },
+      { text: "Back to Projects", next: "portfolio" },
+      { text: "Main menu", next: "start" },
     ],
   },
 
   blog: {
     blocks: [
-      { type: "heading", text: "Blog & Learning" },
+      { type: "heading", text: "Study notes" },
       {
         type: "text",
-        text: "This section will include insights and learning materials:",
+        text: "No articles are published yet. Planned first topics are Learning in public, Mathematical thinking, and Building on the web.",
         muted: true,
       },
       {
-        type: "list",
-        items: [
-          "Learning notes",
-          "Technical insights",
-          "Science topics",
-          "Personal development",
-        ],
-      },
-      {
         type: "link",
-        label: "Go to Blog section",
+        label: "Jump to Notes section",
         href: "#blog",
-      },
-      {
-        type: "text",
-        text: "Articles will be published soon.",
-        small: true,
       },
     ],
     options: [
-      { text: "Learning Philosophy", next: "learning" },
+      { text: "Note format", next: "learning" },
       { text: "Back", next: "start" },
     ],
   },
 
   learning: {
     blocks: [
-      { type: "heading", text: "Learning Philosophy" },
-      {
-        type: "list",
-        items: [
-          "Long-term learning mindset",
-          "Consistency over intensity",
-          "Understanding over memorization",
-          "Learning through building",
-        ],
-      },
+      { type: "heading", text: "Planned note format" },
       {
         type: "text",
-        text: "Growth through continuous improvement.",
-        small: true,
+        text: "Short write-ups explaining what JENIS tried, what broke, and what worked, covering coursework and small web builds.",
+        muted: true,
       },
     ],
     options: [
-      { text: "Back to Blog", next: "blog" },
-      { text: "Main Menu", next: "start" },
+      { text: "Back to Notes", next: "blog" },
+      { text: "Main menu", next: "start" },
     ],
   },
 
@@ -262,26 +196,13 @@ export const responses = {
       { type: "heading", text: "Collaboration" },
       {
         type: "text",
-        text: "Open to collaboration opportunities:",
+        text: "JENIS is open to study groups, small web projects, and conversations about science, math, or education.",
         muted: true,
       },
       {
-        type: "list",
-        items: [
-          "Learning collaboration",
-          "Small projects",
-          "Knowledge sharing",
-        ],
-      },
-      { type: "heading", text: "Focus Areas" },
-      {
-        type: "list",
-        items: ["Science", "Technology", "Education"],
-      },
-      {
-        type: "text",
-        text: "Collaboration drives better learning.",
-        small: true,
+        type: "link",
+        label: "Jump to Collaboration section",
+        href: "#collaboration",
       },
     ],
     options: [
@@ -294,43 +215,33 @@ export const responses = {
     blocks: [
       { type: "heading", text: "Contact" },
       {
-        type: "text",
-        text: "You can reach Mr. JENIS through:",
-        muted: true,
-      },
-      {
         type: "keyValueList",
         items: [
           { label: "Email", value: "contact.jenis@gmail.com" },
-          { label: "Form", value: "Website contact form" },
+          { label: "Form", value: "Contact section on this page" },
         ],
       },
       {
         type: "link",
-        label: "Go to Contact section",
+        label: "Jump to Contact section",
         href: "#contact",
-      },
-      {
-        type: "text",
-        text: "Messages are always welcome.",
-        small: true,
       },
     ],
     options: [
-      { text: "Social Links", next: "social" },
+      { text: "Social links", next: "social" },
       { text: "Back", next: "start" },
     ],
   },
 
   fallback: {
     blocks: [
-      { type: "text", text: "I didn't understand that request." },
+      { type: "text", text: "Hmm, I don't have a note for that one yet." },
       {
         type: "text",
-        text: "Please choose one of the available options.",
+        text: "Try one of the buttons below instead.",
         muted: true,
       },
     ],
-    options: [{ text: "Main Menu", next: "start" }],
+    options: [{ text: "Main menu", next: "start" }],
   },
 };

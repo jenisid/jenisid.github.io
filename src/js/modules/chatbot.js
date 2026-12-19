@@ -1,7 +1,4 @@
-/**
- * Validates that a link href is strictly an internal anchor or HTTPS URL.
- * Blocks javascript:, data:, and unexpected protocols.
- */
+// Restrict generated links to same-page anchors or HTTPS URLs.
 function isSafeHref(href) {
   if (typeof href !== "string") return false;
   if (href.startsWith("#")) return true;
@@ -13,21 +10,15 @@ function isSafeHref(href) {
   }
 }
 
-/**
- * Creates a safe anchor element using textContent and noopener noreferrer.
- */
 function createSafeLink(label, href, external = false) {
   const anchor = document.createElement("a");
+  const safe = isSafeHref(href);
   anchor.textContent = label;
-  anchor.className = "text-primary underline hover:opacity-80";
+  anchor.className =
+    "font-medium text-primary underline underline-offset-2 hover:text-primary-hover";
+  anchor.href = safe ? href : "#";
 
-  if (isSafeHref(href)) {
-    anchor.href = href;
-  } else {
-    anchor.href = "#";
-  }
-
-  if (external && href.startsWith("https://")) {
+  if (external && safe && href.startsWith("https://")) {
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
   }
@@ -35,9 +26,6 @@ function createSafeLink(label, href, external = false) {
   return anchor;
 }
 
-/**
- * Renders structured message blocks into DOM nodes without innerHTML.
- */
 function buildMessageContent(blocks = []) {
   const container = document.createElement("div");
   container.className = "space-y-2";
@@ -46,7 +34,7 @@ function buildMessageContent(blocks = []) {
     switch (block.type) {
       case "heading": {
         const heading = document.createElement("p");
-        heading.className = "font-semibold text-slate-900";
+        heading.className = "font-semibold text-ink";
         heading.textContent = block.text;
         container.appendChild(heading);
         break;
@@ -54,12 +42,7 @@ function buildMessageContent(blocks = []) {
 
       case "text": {
         const paragraph = document.createElement("p");
-        const colorClass = block.small
-          ? "text-xs text-slate-500"
-          : block.muted
-            ? "text-slate-600"
-            : "text-slate-800";
-        paragraph.className = colorClass;
+        paragraph.className = block.muted ? "text-secondary" : "text-ink";
         paragraph.textContent = block.text;
         container.appendChild(paragraph);
         break;
@@ -67,7 +50,8 @@ function buildMessageContent(blocks = []) {
 
       case "list": {
         const list = document.createElement("ul");
-        list.className = "list-disc space-y-1 pl-5 marker:text-primary";
+        list.className =
+          "list-disc space-y-1 pl-5 text-secondary marker:text-primary";
         for (const itemText of block.items || []) {
           const item = document.createElement("li");
           item.textContent = itemText;
@@ -93,10 +77,12 @@ function buildMessageContent(blocks = []) {
 
       case "keyValueList": {
         const list = document.createElement("ul");
-        list.className = "list-disc space-y-1 pl-5 marker:text-primary";
+        list.className =
+          "list-disc space-y-1 pl-5 text-secondary marker:text-primary";
         for (const entry of block.items || []) {
           const item = document.createElement("li");
           const label = document.createElement("strong");
+          label.className = "font-semibold text-ink";
           label.textContent = `${entry.label}: `;
           item.appendChild(label);
           item.appendChild(document.createTextNode(entry.value));
@@ -124,9 +110,6 @@ function buildMessageContent(blocks = []) {
   return container;
 }
 
-/**
- * Initializes the Floris interactive chat widget.
- */
 export function initChatbot(responses) {
   const toggleBtn = document.getElementById("chat-toggle");
   const popup = document.getElementById("chat-popup");
@@ -142,28 +125,50 @@ export function initChatbot(responses) {
   let hasInitialized = false;
   let pendingTimer = null;
 
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const clearPending = () => {
+    if (pendingTimer !== null) {
+      window.clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+  };
+
   const scrollToBottom = () => {
     chatBody.scrollTo({
       top: chatBody.scrollHeight,
-      behavior: "smooth",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
+
+  const getFocusableElements = () =>
+    Array.from(
+      popup.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => !el.disabled && el.offsetParent !== null);
 
   const openPopup = () => {
     popup.classList.remove("hidden");
     popup.classList.add("flex");
     toggleBtn.setAttribute("aria-expanded", "true");
+    chatClose.focus();
 
     if (!hasInitialized) {
       hasInitialized = true;
-      pendingTimer = window.setTimeout(() => renderStep(currentStep), 250);
+      renderStep(currentStep);
     }
   };
 
-  const closePopup = () => {
+  const closePopup = (restoreFocus = false) => {
+    clearPending();
     popup.classList.add("hidden");
     popup.classList.remove("flex");
     toggleBtn.setAttribute("aria-expanded", "false");
+    if (restoreFocus) {
+      toggleBtn.focus();
+    }
   };
 
   const addBotMessage = (blocks) => {
@@ -172,7 +177,7 @@ export function initChatbot(responses) {
 
     const bubble = document.createElement("div");
     bubble.className =
-      "max-w-[85%] rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-sm leading-relaxed shadow-sm";
+      "max-w-[90%] rounded-lg rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed";
     bubble.appendChild(buildMessageContent(blocks));
 
     wrapper.appendChild(bubble);
@@ -186,44 +191,12 @@ export function initChatbot(responses) {
 
     const bubble = document.createElement("div");
     bubble.className =
-      "max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-3.5 py-2 text-sm text-white";
+      "max-w-[85%] rounded-lg rounded-br-sm bg-primary px-3.5 py-2 text-sm text-white";
     bubble.textContent = text;
 
     wrapper.appendChild(bubble);
     chatBody.appendChild(wrapper);
     scrollToBottom();
-  };
-
-  const showTyping = (callback) => {
-    if (pendingTimer) {
-      window.clearTimeout(pendingTimer);
-    }
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "flex";
-
-    const typing = document.createElement("div");
-    typing.className =
-      "flex gap-1 rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 shadow-sm";
-    typing.setAttribute("aria-label", "Floris is typing");
-
-    const delays = ["", "delay-150", "delay-300"];
-    for (const delayClass of delays) {
-      const dot = document.createElement("span");
-      dot.className =
-        `h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 ${delayClass}`.trim();
-      typing.appendChild(dot);
-    }
-
-    wrapper.appendChild(typing);
-    chatBody.appendChild(wrapper);
-    scrollToBottom();
-
-    pendingTimer = window.setTimeout(() => {
-      wrapper.remove();
-      pendingTimer = null;
-      callback();
-    }, 650);
   };
 
   const renderOptions = (options = []) => {
@@ -233,14 +206,14 @@ export function initChatbot(responses) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        "cursor-pointer rounded-full bg-slate-200 px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+        "min-h-11 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink transition hover:border-primary hover:bg-primary hover:text-white active:bg-primary-active";
       btn.textContent = opt.text;
 
       btn.addEventListener("click", () => {
         addUserMessage(opt.text);
         optionsContainer.replaceChildren();
         currentStep = opt.next;
-        pendingTimer = window.setTimeout(() => renderStep(opt.next), 350);
+        renderStep(opt.next);
       });
 
       optionsContainer.appendChild(btn);
@@ -250,14 +223,34 @@ export function initChatbot(responses) {
   };
 
   const renderStep = (step) => {
+    clearPending();
     const data = Object.hasOwn(responses, step)
       ? responses[step]
       : responses.fallback;
 
-    showTyping(() => {
+    const delay = prefersReducedMotion() ? 0 : 250;
+    if (delay === 0) {
       addBotMessage(data.blocks);
       renderOptions(data.options);
-    });
+      return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "flex";
+    const status = document.createElement("div");
+    status.className =
+      "rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-secondary";
+    status.textContent = "Floris is replying...";
+    wrapper.appendChild(status);
+    chatBody.appendChild(wrapper);
+    scrollToBottom();
+
+    pendingTimer = window.setTimeout(() => {
+      wrapper.remove();
+      pendingTimer = null;
+      addBotMessage(data.blocks);
+      renderOptions(data.options);
+    }, delay);
   };
 
   toggleBtn.addEventListener("click", (event) => {
@@ -265,20 +258,36 @@ export function initChatbot(responses) {
     if (popup.classList.contains("hidden")) {
       openPopup();
     } else {
-      closePopup();
+      closePopup(true);
     }
   });
 
   chatClose.addEventListener("click", () => {
-    closePopup();
-    toggleBtn.focus();
+    closePopup(true);
   });
 
   popup.addEventListener("click", (event) => {
     event.stopPropagation();
     const link = event.target.closest("a");
     if (link && link.getAttribute("href")?.startsWith("#")) {
-      closePopup();
+      closePopup(false);
+    }
+  });
+
+  // Trap Tab focus inside the open dialog until dismissed.
+  popup.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
@@ -288,14 +297,13 @@ export function initChatbot(responses) {
       !popup.contains(event.target) &&
       !toggleBtn.contains(event.target)
     ) {
-      closePopup();
+      closePopup(false);
     }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !popup.classList.contains("hidden")) {
-      closePopup();
-      toggleBtn.focus();
+      closePopup(true);
     }
   });
 }

@@ -1,6 +1,3 @@
-/**
- * Initializes sticky navbar behavior and accessible mobile hamburger menu.
- */
 export function initNavbar() {
   const header = document.querySelector("header");
   const hamburger = document.getElementById("hamburger");
@@ -9,11 +6,7 @@ export function initNavbar() {
   if (!header || !hamburger || !navMenu) return;
 
   const updateNavbarState = () => {
-    if (window.scrollY > 0) {
-      header.classList.add("navbar-fixed");
-    } else {
-      header.classList.remove("navbar-fixed");
-    }
+    header.classList.toggle("navbar-fixed", window.scrollY > 0);
   };
 
   const closeMenu = () => {
