@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://jenisid.github.io/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://jenisid.github.io/src/assets/images/og-image.png</image:loc>
+      <image:title>Jen App Portfolio Preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jenisid.github.io/src/assets/images/profile-jenis.png</image:loc>
+      <image:title>Portrait of JENIS, Natural Science student</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jenisid.github.io/src/assets/images/image-project-1.webp</image:loc>
+      <image:title>Floneta interactive story web application preview</image:title>
+    </image:image>
   </url>
 </urlset>

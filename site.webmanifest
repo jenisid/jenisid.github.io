@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Jen App — JENIS Portfolio",
+  "name": "Jen App: JENIS Portfolio",
   "short_name": "Jen App",
-  "description": "Personal portfolio and learning platform of JENIS focused on natural science, mathematics, and technology.",
+  "description": "Personal portfolio and study notes of JENIS focused on natural science, mathematics, and web projects.",
   "start_url": "/",
   "scope": "/",
   "icons": [
@@ -10,13 +10,25 @@
       "src": "/src/assets/icons/web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
+    },
+    {
+      "src": "/src/assets/icons/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/src/assets/icons/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
+    },
+    {
+      "src": "/src/assets/icons/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "theme_color": "#0f172a",
